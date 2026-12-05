@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+Output/
+*.log
+.DS_Store
+Thumbs.db
+
+# Optional models: download with  python -m object_detector.download
+object_detector/models/*.part
+object_detector/models/yolox_tiny.onnx
+object_detector/models/yolox_m.onnx
+object_detector/models/yolox_l.onnx
+
+screenshot_*.jpg
+object_detector/models/_parts/

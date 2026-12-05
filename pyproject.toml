@@ -1,0 +1,27 @@
+[project]
+name = "object-detector"
+version = "1.4.0"
+description = "Offline desktop app: detect people, cars, phones and 77 other objects from your webcam, with confidence scores."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.8,<7", "opencv-python-headless>=4.8", "onnxruntime-directml>=1.17; sys_platform == 'win32' and python_version >= '3.11'", "onnxruntime>=1.16; sys_platform != 'win32' or python_version < '3.11'", "numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6.10"]
+
+[project.gui-scripts]
+object-detector = "object_detector.app:main"
+
+[project.scripts]
+object-detector-cli = "object_detector.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["object_detector*"]
+
+[tool.setuptools.package-data]
+object_detector = ["models/*.onnx", "models/*.md", "models/*.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

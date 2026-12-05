@@ -1,0 +1,7 @@
+PySide6>=6.8,<7
+opencv-python-headless>=4.8
+# On Windows the DirectML build runs on any DirectX 12 GPU (NVIDIA, AMD, Intel)
+# and falls back to the CPU. It has no wheels for Python 3.10.
+onnxruntime-directml>=1.17; sys_platform == "win32" and python_version >= "3.11"
+onnxruntime>=1.16; sys_platform != "win32" or python_version < "3.11"
+numpy>=1.24
